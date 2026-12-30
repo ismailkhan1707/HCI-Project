@@ -53,9 +53,17 @@ if (page==="login") {
     document.querySelectorAll(".tabs button").forEach(x=>x.classList.remove("on"));b.classList.add("on");
     document.querySelectorAll("tbody tr[data-s]").forEach(r=>r.style.display=(b.dataset.f==="all"||r.dataset.s===b.dataset.f)?"":"none")})}
   if(page==="course-detail"){const k=new URLSearchParams(location.search).get("c")||"hci";
-    const C={hci:["Human Computer Interaction","CS-101","Mr. Fahim Muhammad Khan"],automata:["Theory of Automata","CS-321","Dr. Afsheen Khalid"],networks:["Computer Networks","CS-324","Dr. Shaukat Ali | Lab: Mr. Kaisar Khan"],writing:["Technical and Business Writing","ENG-121","Ms. Uzma Rizwan"]}[k]||[];
+    const C={hci:["Human Computer Interaction","CS-101","Mr. Fahim Muhammad Khan"],automata:["Theory of Automata","CS-321","Dr. Afsheen Khalid"],networks:["Computer Networks","CS-324","Dr. Shaukat Ali | Lab: Mr. Kaisar Khan"],architecture:["Computer Architecture","CS-222","Mr. Muhammad Amin"],writing:["Technical and Business Writing","ENG-121","Ms. Uzma Rizwan"],accounting:["Fundamentals of Accounting","ACC-101","Dr. Nawab Khan"]}[k]||[];
     $("#cd-title").textContent=C[0];$("#cd-meta").textContent=C[1]+"   "+C[2];
-    if(k!=="hci")$("#materials").innerHTML='<div class="card">No materials uploaded yet.</div>'}
+    const M={
+      hci:'<div class="card mat"><span class="ic"><svg viewBox="0 0 24 24"><use href="#i-pdf"/></svg></span><div><b>Usability Testing Guide</b><p class="sub">PDF &nbsp; 846 bytes</p></div><a class="btn" href="materials/hci-usability-testing.pdf" download>Download</a></div>',
+      automata:'<div class="card mat"><span class="ic"><svg viewBox="0 0 24 24"><use href="#i-pdf"/></svg></span><div><b>Finite State Machines</b><p class="sub">PDF &nbsp; 828 bytes</p></div><a class="btn" href="materials/automata-finite-state-machines.pdf" download>Download</a></div>',
+      networks:'<div class="card mat"><span class="ic"><svg viewBox="0 0 24 24"><use href="#i-word"/></svg></span><div><b>Computer Networks Lab Guide</b><p class="sub">Word &nbsp; 1 KB</p></div><a class="btn" href="materials/networks-lab-guide.docx" download>Download</a></div>',
+      architecture:'<div class="card mat"><span class="ic"><svg viewBox="0 0 24 24"><use href="#i-pdf"/></svg></span><div><b>CPU Pipelining Notes</b><p class="sub">PDF &nbsp; 828 bytes</p></div><a class="btn" href="materials/architecture-cpu-pipelining.pdf" download>Download</a></div>',
+      writing:'<div class="card mat"><span class="ic"><svg viewBox="0 0 24 24"><use href="#i-word"/></svg></span><div><b>Business Proposal Template</b><p class="sub">Word &nbsp; 1 KB</p></div><a class="btn" href="materials/writing-business-proposal.docx" download>Download</a></div>',
+      accounting:'<div class="card mat"><span class="ic"><svg viewBox="0 0 24 24"><use href="#i-pdf"/></svg></span><div><b>Journal Entry Guide</b><p class="sub">PDF &nbsp; 841 bytes</p></div><a class="btn" href="materials/accounting-journal-entry-guide.pdf" download>Download</a></div>'
+    };
+    $("#materials").innerHTML=M[k]||'<div class="card">No materials uploaded yet.</div>'}
 }
 
 // ---- Line icons (inline SVG, inherit colour via currentColor) ----
